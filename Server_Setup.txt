@@ -79,9 +79,9 @@ nano /etc/freeradius/3.0/clients.conf
 # text
 Append at the end：
 client wlc {
-    ipaddr = 172.16.10.5
-    secret = authkey@service-node_wlc
-    shortname = wlc
+    ipaddr = ***
+    secret = ***
+    shortname = ***
 }
 
 12. Restart FreeRADIUS
