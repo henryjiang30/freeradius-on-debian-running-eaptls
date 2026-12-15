@@ -1,7 +1,6 @@
 Requirements:
 OS: Debian Server (ver. > 12)
 Stable network connection
-hostname: service-node
 
 1. Source Configuration (If you've already chosen proper domestic source previously in setup, ignore this procedure) 
 
