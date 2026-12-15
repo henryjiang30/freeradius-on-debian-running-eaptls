@@ -1,0 +1,40 @@
+/etc/
+├── network/
+│   └── interfaces
+│
+├── ssh/
+│   └── sshd_config
+│
+├── chrony/
+│   └── chrony.conf
+│
+├── kea/
+│   └── kea-dhcp4.conf
+│
+├── freeradius/
+│   └── 3.0/
+│       ├── radiusd.conf
+│       ├── clients.conf
+│       ├── mods-enabled/
+│       │   └── eap
+│       ├── mods-available/
+│       │   └── eap
+│       ├── sites-enabled/
+│       │   └── default
+│       └── certs/
+│
+├── cockpit/
+│   └── disallowed-users
+│
+├── systemd/
+│   └── system/
+│       └── cockpit.socket.d/
+│           └── listen.conf
+│
+├── hosts
+├── hostname
+│
+├── timezone
+├── locale.gen
+└── default/
+    └── locale

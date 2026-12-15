@@ -1,0 +1,98 @@
+1. Install FreeRADIUS
+apt update
+apt install freeradius freeradius-utils -y
+Verify:
+freeradius -X
+Expect to see 'Ready to process requests', if port conflicts take place, refer to '13. Verify' at the end of this documentation.
+
+2. Create Directories
+mkdir -p /etc/pki/root/certs /etc/pki/root/private
+mkdir -p /etc/pki/issued/servers /etc/pki/private/servers
+mkdir -p /etc/pki/issued/clients /etc/pki/private/clients
+mkdir -p /etc/pki/requests/servers
+mkdir -p /etc/pki/requests/clients
+chmod 700 /etc/pki/root/private
+chmod 700 /etc/pki/private/servers
+chmod 700 /etc/pki/private/clients
+
+3. Setup RootCA, Generate Private Key & Public Key
+openssl genrsa -out /etc/pki/root/private/root_ca.key 4096
+chmod 600 /etc/pki/root/private/root_ca.key
+openssl req -x509 -new -nodes \
+  -key /etc/pki/root/private/root_ca.key \
+  -sha256 -days 36500 \
+  -out /etc/pki/root/certs/root_ca.crt \
+  -subj "/CN=RootCA"
+
+4. Generate RADIUS Server Private Key
+openssl genrsa -out /etc/pki/private/servers/radius.key 2048
+chmod 600 /etc/pki/private/servers/radius.key
+
+5. Generate RADIUS Server CSR
+openssl req -new \
+  -key /etc/pki/private/servers/radius.key \
+  -out /etc/pki/requests/servers/radius.csr \
+  -subj "/CN=RADIUS"
+
+6. Sign RADIUS Server Cert with RootCA
+openssl x509 -req \
+  -in /etc/pki/requests/servers/radius.csr \
+  -CA /etc/pki/root/certs/root_ca.crt \
+  -CAkey /etc/pki/root/private/root_ca.key \
+  -CAcreateserial \
+  -out /etc/pki/issued/servers/radius.crt \
+  -days 3650 \
+  -sha256
+
+7. Cpy FreeRADIUS Certs
+cp /etc/pki/issued/servers/radius.crt /etc/freeradius/3.0/certs/
+cp /etc/pki/private/servers/radius.key /etc/freeradius/3.0/certs/
+cp /etc/pki/root/certs/root_ca.crt /etc/freeradius/3.0/certs/
+
+8. Set Permission
+chown freerad:freerad /etc/freeradius/3.0/certs/radius.key
+chmod 600 /etc/freeradius/3.0/certs/radius.key
+
+9. Generate DH Parameter (Could take minutes)
+openssl dhparam -out /etc/freeradius/3.0/certs/dh 2048
+chmod 644 /etc/freeradius/3.0/certs/dh
+
+10. Config TLS（tls-config tls-eaptls）
+# bash
+sudo nano /etc/freeradius/3.0/mods-enabled/eap
+# text
+Insert paragraph between tls-config tls-common{} & tls{}:
+tls-config tls-eaptls {
+    private_key_file = /etc/freeradius/3.0/certs/radius.key
+    certificate_file = /etc/freeradius/3.0/certs/radius.crt
+    ca_file          = /etc/freeradius/3.0/certs/root_ca.crt
+    dh_file          = /etc/freeradius/3.0/certs/dh
+    random_file      = /dev/urandom
+}
+
+After that，replace "default_eap_type = md5" with "default_eap_type = tls".
+Finally，replace "tls = tls-common" with "tls = tls-eaptls“
+
+11. Config RADIUS Client
+# bash
+nano /etc/freeradius/3.0/clients.conf
+# text
+Append at the end：
+client wlc {
+    ipaddr = 172.16.10.5
+    secret = authkey@service-node_wlc
+    shortname = wlc
+}
+
+12. Restart FreeRADIUS
+systemctl restart freeradius
+
+13. Verify
+Run command 'freeradius -C' to check the grammer
+Run command 'freeradius -X' to enter debug mode
+Expect to see 'Ready to process requests', if port conflicts take place, use command:
+systemctl stop freeradius
+systemctl disable freeradius
+pkill freeradius
+lsof -i :18120
+kill -9 <PID> # Use only when necessary

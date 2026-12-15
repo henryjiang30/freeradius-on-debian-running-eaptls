@@ -1,0 +1,46 @@
+/
+├── etc/
+│   ├── freeradius/
+│   │   └── 3.0/
+│   │       └── certs/
+│   │           ├── radius.crt              # RADIUS Server Cert
+│   │           ├── radius.key              # RADIUS Service Private Key (chmod 600, possessed by freerad)
+│   │           ├── root_ca.crt             # Root CA Certificate (The Client use root.crt to verify freeradius server's identity)
+│   │           └── dh                      # Diffie-Hellman Parameter (chmod 644)
+│   │
+│   └── pki/
+│       ├── root/
+│       │   ├── certs/
+│       │   │   └── root_ca.crt             # Root CA Cert (Self-signed, chmod 644)
+│       │   └── private/
+│       │       └── root_ca.key             # Root CA Private Key (chmod 600)
+│       │
+│       ├── requests/                       # CSR Directory
+│       │   ├── servers/
+│       │   │   └── radius.csr              # CSR of RADIUS Server 
+│       │   └── clients/
+│       │       ├── client1.csr             # Client1 CSR (For Demo)
+│       │       ├── client2.csr             # Client2 CSR (For Demo)
+│       │       └── ...
+│       │
+│       ├── issued/                         # Signed Certificates Directory
+│       │   ├── servers/
+│       │   │   └── radius.crt              # RADIUS Server Cert
+│       │   └── clients/
+│       │       ├── client1.crt             # Client1 Cert (For Demo)
+│       │       ├── client2.crt             # Client2 Cert (For Demo)
+│       │       └── ...
+│       │
+│       └── private/                        # Private Key Directory (chmod 700)
+│           ├── servers/
+│           │   └── radius.key              # RADIUS Server Private Key (chmod 600)
+│           └── clients/
+│               ├── client1.key             # Client1 Private Key (chmod 600, for demo)
+│               ├── client2.key             # Client2 Private Key (chmod 600, for demo)
+│               └── ...
+│
+└── home/
+        └── p12/                            # P12 Cert Directory
+            ├── client1.p12
+            ├── client2.p12
+            └── ...

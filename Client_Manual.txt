@@ -1,0 +1,44 @@
+1. Generate Client Secret Key
+openssl genrsa -out /etc/pki/private/clients/client1.key 2048
+chmod 600 /etc/pki/private/clients/client1.key
+
+2. Generate CSR
+openssl req -new \
+  -key /etc/pki/private/clients/client1.key \
+  -out /etc/pki/requests/clients/client1.csr \
+  -subj "/CN=client1"
+
+3. Sign with RootCA
+openssl x509 -req \
+  -in /etc/pki/requests/clients/client1.csr \
+  -CA /etc/pki/root/certs/root_ca.crt \
+  -CAkey /etc/pki/root/private/root_ca.key \
+  -CAcreateserial \
+  -out /etc/pki/issued/clients/client1.crt \
+  -days 3650 -sha256
+
+4. Generate .p12
+openssl pkcs12 -export \
+  -inkey /etc/pki/private/clients/client1.key \
+  -in /etc/pki/issued/clients/client1.crt \
+  -certfile /etc/pki/root/certs/root_ca.crt \
+  -out /home/p12/client1.p12
+
+5. Set Permission
+chmod 600 /home/p12/client1.p12
+
+6. Export .p12 certs to designated devices
+
+Import root_ca.crt:
+· iOS: Not Necessarily
+· Windows: Open root_ca.crt file → Import wizard → Trusted Root Certification Authorities	(.crt should be imported into 'local machine' on windows)
+· Mac: Keychain → System → Trust
+· Android: Settings → Security → Cert Manager → Wifi Cert
+
+
+Import .p12:
+· iOS: Open .p12 file→ Installed Cert → .p12 → Enter the password you use to generate .p12 → Install Cert
+· Windows: Open .p12 file→ Import .p12 wizard → Private Key → LEAVE UNCHECKED 'Mark this key as exportable.'!!!
+  (.p12 should be imported into 'User' on Windows)
+· Mac: Keychain → import .p12
+· Android: Settings → Security → Cert Manager → Wifi Cert
