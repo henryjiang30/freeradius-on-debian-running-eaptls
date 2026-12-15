@@ -1,6 +1,6 @@
 1. Renew radius key and 
 
-① Generate CSR (Using Current Key)
+i. Generate CSR (Using Current Key)
 
 If you have to renew the key for some reason, refer to 'Server_Setup.txt' under the same directory.
 
@@ -9,7 +9,7 @@ openssl req -new \
   -out /etc/pki/requests/servers/radius.csr \
   -subj "/CN=RADIUS"
 
-② Sign new radius.crt with RootCA
+ii. Sign new radius.crt with RootCA
 openssl x509 -req \
   -in /etc/pki/requests/servers/radius.csr \
   -CA /etc/pki/root/certs/root_ca.crt \
@@ -19,18 +19,18 @@ openssl x509 -req \
   -days 3650 \
   -sha256
 
-③ Replace with new radius.crt
+iii. Replace with new radius.crt
 cp /etc/pki/issued/servers/radius.crt /etc/freeradius/3.0/certs/
 cp /etc/pki/private/servers/radius.key /etc/freeradius/3.0/certs/
 
-④ Set Permission
+iv. Set Permission
 chown freerad:freerad /etc/freeradius/3.0/certs/radius.key
 chmod 600 /etc/freeradius/3.0/certs/radius.key
 
-⑤ Restart FreeRADIUS
+v. Restart FreeRADIUS
 systemctl restart freeradius
 
-⑥ Verify
+vi. Verify
 freeradius -X
 Expect to see:
 "tls-eaptls: Using certificate file /etc/freeradius/3.0/certs/radius.crt
@@ -42,14 +42,14 @@ Ready to process requests"
 
 If you have to renew root_ca.key for some reason, refer to 'Server_Setup.txt' under the same directory.
 
-① Generate new root_ca.crt
+i. Generate new root_ca.crt
 openssl req -x509 -new -nodes \
   -key /etc/pki/root/private/root_ca.key \
   -sha256 -days 3650 \
   -out /etc/pki/root/certs/root_ca.crt \
   -subj "/CN=RootCA"
 
-② Resign RADIUS without replacing new radius.key
+ii. Resign RADIUS without replacing new radius.key
 Generate CSR
 openssl req -new \
   -key /etc/pki/private/servers/radius.key \
@@ -65,13 +65,12 @@ openssl x509 -req \
   -out /etc/pki/issued/servers/radius.crt \
   -days 3650 -sha256
 
-③ Copy and Set Permission
+iii. Copy and Set Permission
 cp /etc/pki/issued/servers/radius.crt /etc/freeradius/3.0/certs/
 cp /etc/pki/private/servers/radius.key /etc/freeradius/3.0/certs/
 cp /etc/pki/root/certs/root_ca.crt /etc/freeradius/3.0/certs/
 chown freerad:freerad /etc/freeradius/3.0/certs/radius.key
 chmod 600 /etc/freeradius/3.0/certs/radius.key
-
 ④ Restart FreeRADIUS
 systemctl restart freeradius
 
