@@ -44,7 +44,7 @@ openssl x509 -req \
   -days 3650 \
   -sha256
 
-7. Cpy FreeRADIUS Certs
+7. Copy FreeRADIUS Certs
 cp /etc/pki/issued/servers/radius.crt /etc/freeradius/3.0/certs/
 cp /etc/pki/private/servers/radius.key /etc/freeradius/3.0/certs/
 cp /etc/pki/root/certs/root_ca.crt /etc/freeradius/3.0/certs/
