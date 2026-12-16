@@ -78,10 +78,10 @@ Finally，replace "tls = tls-common" with "tls = tls-eaptls“
 nano /etc/freeradius/3.0/clients.conf
 # text
 Append at the end：
-client wlc {
-    ipaddr = ***
-    secret = ***
-    shortname = ***
+client "HOSTNAME" {
+    ipaddr = "ITS_IP_ADDR"
+    secret = "YOUR_SECRET"
+    shortname = "SHORTNANE"
 }
 
 12. Restart FreeRADIUS
@@ -94,5 +94,5 @@ Expect to see 'Ready to process requests', if port conflicts take place, use com
 systemctl stop freeradius
 systemctl disable freeradius
 pkill freeradius
-lsof -i :18120
+lsof -i :"PORT_NUM"
 kill -9 <PID> # Use only when necessary
