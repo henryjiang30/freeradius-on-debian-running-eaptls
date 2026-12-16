@@ -19,28 +19,28 @@
 │       │   ├── servers/
 │       │   │   └── radius.csr              # CSR of RADIUS Server 
 │       │   └── clients/
+│       │       ├── client0.csr             # Client0 CSR (For Demo)
 │       │       ├── client1.csr             # Client1 CSR (For Demo)
-│       │       ├── client2.csr             # Client2 CSR (For Demo)
 │       │       └── ...
 │       │
 │       ├── issued/                         # Signed Certificates Directory
 │       │   ├── servers/
 │       │   │   └── radius.crt              # RADIUS Server Cert
 │       │   └── clients/
+│       │       ├── client0.crt             # Client0 Cert (For Demo)
 │       │       ├── client1.crt             # Client1 Cert (For Demo)
-│       │       ├── client2.crt             # Client2 Cert (For Demo)
 │       │       └── ...
 │       │
 │       └── private/                        # Private Key Directory (chmod 700)
 │           ├── servers/
 │           │   └── radius.key              # RADIUS Server Private Key (chmod 600)
 │           └── clients/
+│               ├── client0.key             # Client0 Private Key (chmod 600, for demo)
 │               ├── client1.key             # Client1 Private Key (chmod 600, for demo)
-│               ├── client2.key             # Client2 Private Key (chmod 600, for demo)
 │               └── ...
 │
 └── home/
         └── p12/                            # P12 Cert Directory
+            ├── client0.p12
             ├── client1.p12
-            ├── client2.p12
             └── ...
